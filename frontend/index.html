@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مساعد الخدمات الحكومية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="sadu-strip" aria-hidden="true"></div>
+
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 4 L44 15 V19 H4 V15 Z" fill="currentColor"/>
+            <rect x="8" y="21" width="5" height="18" fill="currentColor"/>
+            <rect x="18" y="21" width="5" height="18" fill="currentColor"/>
+            <rect x="28" y="21" width="5" height="18" fill="currentColor"/>
+            <rect x="38" y="21" width="5" height="18" fill="currentColor"/>
+            <rect x="4" y="41" width="40" height="4" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>مساعد الخدمات الحكومية</h1>
+          <p>وكيل حجز المواعيد الذكي</p>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusLabel">جاهز للمساعدة</span>
+      </div>
+    </header>
+
+    <main class="chat-panel" id="chatPanel" aria-live="polite">
+      <!-- تُضاف الرسائل هنا ديناميكياً عبر script.js -->
+    </main>
+
+    <section class="quick-actions" id="quickActions" aria-label="خدمات مقترحة">
+      <button class="chip" data-message="أبغى أجدد الهوية الوطنية">تجديد الهوية الوطنية</button>
+      <button class="chip" data-message="أبغى أجدد جواز السفر">تجديد جواز السفر</button>
+      <button class="chip" data-message="أبغى أجدد رخصة القيادة، وش أقرب موعد؟">تجديد رخصة القيادة</button>
+    </section>
+
+    <form class="composer" id="composerForm">
+      <textarea
+        id="messageInput"
+        class="composer-input"
+        placeholder="اكتب استفسارك هنا... مثال: أبغى أجدد رخصة القيادة"
+        rows="1"
+        aria-label="اكتب رسالتك"
+      ></textarea>
+      <button type="submit" class="send-btn" id="sendBtn" aria-label="إرسال">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 12L20 4L14 20L11 13L4 12Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </form>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
