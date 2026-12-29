@@ -364,6 +364,86 @@ body {
   color: var(--pine-800);
 }
 
+/* ============================================================
+   بطاقة تأكيد الحجز — تظهر بعد التذكرة لجمع بيانات المستخدم
+   ============================================================ */
+.booking-form-card {
+  background: var(--white);
+  border: 1px solid var(--sage-100);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-soft);
+  max-width: 340px;
+  width: 100%;
+}
+
+.booking-form-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--pine-950);
+  margin-bottom: 12px;
+}
+
+.booking-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.bf-input {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 9px 12px;
+  border: 1px solid var(--parchment-100);
+  background: var(--parchment-50);
+  border-radius: var(--radius-sm);
+  color: var(--ink-900);
+}
+
+.bf-input:focus {
+  outline: none;
+  border-color: var(--gold-500);
+}
+
+.bf-input:disabled {
+  opacity: 0.6;
+}
+
+.bf-submit {
+  width: 100%;
+  border: none;
+  background: var(--pine-950);
+  color: var(--gold-300);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bf-submit:hover:not(:disabled) {
+  background: var(--pine-800);
+}
+
+.bf-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bf-status {
+  margin-top: 9px;
+  font-size: 0.8rem;
+  min-height: 1.2em;
+}
+
+.bf-status.error { color: var(--clay-600); }
+.bf-status.pending { color: var(--ink-600); }
+.bf-status.success { color: var(--pine-700); font-weight: 700; }
+
 /* ---------- الاقتراحات السريعة ---------- */
 .quick-actions {
   display: flex;

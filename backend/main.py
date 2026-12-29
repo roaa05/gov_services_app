@@ -21,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from crew_logic import run_government_services_crew
+from excel_logic import append_booking_row
 
 app = FastAPI(
     title="واجهة برمجة مساعد الخدمات الحكومية",
@@ -46,6 +47,18 @@ class ChatResponse(BaseModel):
     reply: str
 
 
+class ConfirmBookingRequest(BaseModel):
+    name: str = Field(..., min_length=2, description="الاسم الكامل للمستخدم")
+    phone: str = Field(..., min_length=9, description="رقم الجوال")
+    national_id: str = Field(..., min_length=9, description="رقم الهوية الوطنية")
+    ticket_details: str = Field(..., min_length=5, description="نص تذكرة الحجز كاملاً")
+
+
+class ConfirmBookingResponse(BaseModel):
+    success: bool
+    message: str
+
+
 @app.get("/api/health")
 def health_check():
     """نقطة تحقق بسيطة من أن الخادم يعمل."""
@@ -64,6 +77,30 @@ def chat(request: ChatRequest):
 
     reply = run_government_services_crew(message)
     return ChatResponse(reply=reply)
+
+
+@app.post("/api/confirm-booking", response_model=ConfirmBookingResponse)
+def confirm_booking(request: ConfirmBookingRequest):
+    """
+    يستقبل بيانات المستخدم (الاسم، الجوال، رقم الهوية) مع نص تذكرة الحجز،
+    ويسجّلها كصف جديد في Google Sheet المُعدّ مسبقاً.
+    """
+    try:
+        append_booking_row(
+            name=request.name.strip(),
+            phone=request.phone.strip(),
+            national_id=request.national_id.strip(),
+            ticket_details=request.ticket_details.strip(),
+        )
+        return ConfirmBookingResponse(
+            success=True,
+            message="تم حفظ بيانات الحجز بنجاح في السجل.",
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"تعذر حفظ البيانات في ملف CSV: {exc}",
+        )
 
 
 # تقديم ملفات الواجهة الأمامية (index.html, styles.css, script.js) من مجلد frontend
